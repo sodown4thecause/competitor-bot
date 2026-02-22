@@ -1,5 +1,5 @@
 import { generateObject } from 'ai';
-import { openai } from '@ai-sdk/openai';
+import { openai, DEFAULT_MODEL } from '@/lib/openai-client';
 import { z } from 'zod';
 import type { OutputFormats, ResearchResult, GraphNode } from '@/types';
 
@@ -10,13 +10,13 @@ export async function generateOutputs(result: ResearchResult): Promise<OutputFor
     Citations: ${result.citations.map(c => `- [${c.title}](${c.url})`).join('\n')}`;
 
   const { object: report } = await generateObject({
-    model: openai('gpt-4o-mini'),
+    model: openai(DEFAULT_MODEL),
     schema: z.object({ content: z.string() }),
     prompt: reportPrompt,
   });
 
   const { object: slides } = await generateObject({
-    model: openai('gpt-4o-mini'),
+    model: openai(DEFAULT_MODEL),
     schema: z.object({
       slides: z.array(z.object({
         id: z.string(),

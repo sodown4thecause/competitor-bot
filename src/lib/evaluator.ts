@@ -1,5 +1,5 @@
 import { generateObject } from 'ai';
-import { openai } from '@ai-sdk/openai';
+import { openai, DEFAULT_MODEL } from '@/lib/openai-client';
 import { z } from 'zod';
 import type { SubQuestion, Citation } from '@/types';
 
@@ -27,7 +27,7 @@ export async function evaluateAndRefine(
 
   if (confidence < 0.7) {
     const { object } = await generateObject({
-      model: openai('gpt-4o-mini'),
+      model: openai(DEFAULT_MODEL),
       schema: z.object({
         additionalQueries: z.array(z.string()),
         missingAspects: z.array(z.string()),

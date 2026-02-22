@@ -1,5 +1,5 @@
 import { generateObject } from 'ai';
-import { openai } from '@ai-sdk/openai';
+import { openai, DEFAULT_MODEL } from '@/lib/openai-client';
 import { z } from 'zod';
 import { subQuestionSchema } from './schema';
 import type { SubQuestion } from '@/types';
@@ -17,7 +17,7 @@ export async function decomposeQuery(
   `;
 
   const { object } = await generateObject({
-    model: openai('gpt-4o-mini'),
+    model: openai(DEFAULT_MODEL),
     schema: z.object({
       questions: z.array(subQuestionSchema),
     }),
