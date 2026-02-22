@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { KnowledgeGraph } from './knowledge-graph';
 
 export function ResearchForm() {
   const [companyNames, setCompanyNames] = useState('');
@@ -144,11 +145,7 @@ export function ResearchForm() {
           {results.outputs.graph.length > 0 && (
             <div>
               <h2 className="text-xl font-semibold mb-2">Knowledge Graph</h2>
-              <div className="p-4 border rounded-lg">
-                <pre className="text-sm overflow-auto">
-                  {JSON.stringify(results.outputs.graph, null, 2)}
-                </pre>
-              </div>
+              <KnowledgeGraph nodes={results.outputs.graph} />
             </div>
           )}
 
